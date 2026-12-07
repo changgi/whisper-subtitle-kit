@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whisper-subtitle-kit"
+version = "1.1.0"
+description = "faster-whisper 기반 한국어 자막 생성(SRT/VTT/MD/HTML) 및 실시간 음성인식 도구"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "송창기", email = "warpies@gmail.com" }]
+keywords = ["whisper", "faster-whisper", "stt", "subtitle", "korean", "silero-vad"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+dependencies = [
+    "faster-whisper>=1.0",
+    "yt-dlp>=2024.1.1",
+    "silero-vad>=5.0",
+    "sounddevice>=0.4.6",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "nvidia-cublas-cu12",
+    "nvidia-cudnn-cu12",
+]
+
+[project.scripts]
+subtitle-gen = "whisper_subtitle_kit.cli:main"
+realtime-stt = "whisper_subtitle_kit.realtime:run"
+
+[project.urls]
+Repository = "https://github.com/changgi/whisper-subtitle-kit"
+Documentation = "https://whisper.archives.ai.kr"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q"]

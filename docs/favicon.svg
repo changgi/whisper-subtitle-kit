@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="자막">
+  <rect width="64" height="64" rx="14" fill="#070b12"/>
+  <g fill="#b8f36a">
+    <rect x="12" y="26" width="4" height="12" rx="2"/>
+    <rect x="19" y="18" width="4" height="28" rx="2"/>
+    <rect x="26" y="23" width="4" height="18" rx="2"/>
+    <rect x="33" y="14" width="4" height="36" rx="2"/>
+    <rect x="40" y="22" width="4" height="20" rx="2"/>
+    <rect x="47" y="27" width="4" height="10" rx="2"/>
+  </g>
+</svg>

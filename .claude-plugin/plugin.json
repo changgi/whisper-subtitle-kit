@@ -1,0 +1,10 @@
+{
+  "name": "whisper-subtitle-kit",
+  "version": "1.1.0",
+  "description": "강의·회의 영상 자막 4종(SRT/VTT/MD/HTML) 생성과 검수 — faster-whisper 기반",
+  "author": { "name": "송창기", "url": "https://github.com/changgi" },
+  "homepage": "https://github.com/changgi/whisper-subtitle-kit",
+  "license": "MIT",
+  "skills": ["./skills/lecture-subtitle", "./skills/subtitle-qa"],
+  "keywords": ["whisper", "subtitle", "srt", "vtt", "korean", "lecture"]
+}

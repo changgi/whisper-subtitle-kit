@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>whisper-subtitle-kit — 강의 영상 한 편이 자막 4종이 되는 시간</title>
+<meta name="description" content="faster-whisper 기반 한국어 자막 생성기. mp4·음성·유튜브 URL에서 SRT·VTT·MD·HTML을 한 번에 만들고, 무성 영상은 장면 분석으로 전환합니다. 실시간 음성인식 포함.">
+<meta name="theme-color" content="#070b12">
+<meta property="og:title" content="whisper-subtitle-kit — 자막 4종 동시 생성">
+<meta property="og:description" content="강의 영상 31개 자막 실측 결과를 브라우저에서 재생·포맷 전환으로 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whisper.archives.ai.kr/">
+<meta property="og:image" content="https://whisper.archives.ai.kr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whisper.archives.ai.kr/og.png">
+<link rel="canonical" href="https://whisper.archives.ai.kr/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="shell topbar__inner">
+    <a class="brand" href="#top" aria-label="처음으로">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span>whisper-subtitle-kit <small>v1.1</small></span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#studio">자막 스튜디오</a>
+      <a href="#features">기능</a>
+      <a href="#pipeline">파이프라인</a>
+      <a href="#cli">설치·실행</a>
+      <a href="#skills">스킬·하네스</a>
+    </nav>
+    <a class="cta" href="https://github.com/changgi/whisper-subtitle-kit">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero shell" aria-labelledby="hero-title">
+    <p class="kicker"><i aria-hidden="true"></i> 강의·회의·연수 영상 자막 · 로컬 처리 · API 비용 0원</p>
+    <h1 id="hero-title">말이 <em>자막 4종</em>이 되는 시간.</h1>
+    <p class="lead">
+      mp4·음성 파일·유튜브 URL을 넣으면 <b>SRT · VTT · Markdown · HTML</b>이 한 번에 나옵니다.
+      음성이 없는 필름은 장면 전환을 감지해 시각 자막으로 전환합니다.
+      모든 처리는 내 PC에서 — 강의 원본이 외부로 나가지 않습니다.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#studio">실측 자막 보기</a>
+      <a class="btn btn--ghost" href="#cli">설치 명령</a>
+    </div>
+    <ul class="hero__meta">
+      <li>엔진 <b>faster-whisper</b></li>
+      <li>VAD <b>Silero</b></li>
+      <li>출력 <b>SRT·VTT·MD·HTML</b></li>
+      <li>실시간 <b>realtime-stt</b></li>
+    </ul>
+  </section>
+
+  <section class="section shell" id="studio" aria-labelledby="studio-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Live studio</p>
+        <h2 id="studio-title">31개 자막, 실제 포맷 출력 그대로</h2>
+        <p class="section__desc">
+          아래는 강의 자막 표본을 이 패키지의 <code>formats</code> 모듈로 실제 변환한 결과입니다.
+          재생을 누르면 자막이 시간에 따라 따라가고, 탭을 바꾸면 같은 자막이 SRT·VTT·MD·HTML로
+          어떻게 달라지는지 보입니다.
+        </p>
+      </div>
+      <p class="section__aside">HTML 미리보기는 앞부분 4,000자입니다. 실제 파일은 원본 미디어의 파형·오디오까지 포함할 수 있습니다.</p>
+    </div>
+
+    <div class="studio">
+      <div class="studio__bar">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="studio__title" id="doctitle">lecture-ai-records-01.mp4</span>
+        <span class="badge" id="badge">불러오는 중…</span>
+      </div>
+
+      <div class="studio__body">
+        <div class="cues">
+          <div class="player">
+            <button class="play" id="play" type="button" aria-label="재생"></button>
+            <span class="progress" aria-hidden="true"><i id="bar"></i></span>
+            <span class="clock" id="clock">00:00:00 / 00:00:00</span>
+          </div>
+          <ul class="cuelist" id="cuelist" aria-label="자막 목록"></ul>
+        </div>
+
+        <div class="formats">
+          <div class="tabs" role="tablist" aria-label="출력 포맷">
+            <button class="tab" role="tab" type="button" data-fmt="srt" aria-selected="true" id="tab-srt">.srt</button>
+            <button class="tab" role="tab" type="button" data-fmt="vtt" aria-selected="false">.vtt</button>
+            <button class="tab" role="tab" type="button" data-fmt="md" aria-selected="false">.md</button>
+            <button class="tab" role="tab" type="button" data-fmt="html" aria-selected="false">.html</button>
+          </div>
+          <pre class="out" id="out" aria-live="polite">불러오는 중…</pre>
+          <div class="tools">
+            <button class="tool" id="copy" type="button">복사</button>
+            <button class="tool" id="download" type="button">내려받기</button>
+            <span class="count" id="outname" style="color:var(--ink-3);font-size:13px;align-self:center"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio__foot">
+        <span>모델 <b>faster-whisper small</b></span>
+        <span>언어 <b>ko</b></span>
+        <span>자막 <b id="qafoot">—</b></span>
+      </div>
+    </div>
+
+    <dl class="qa" id="qa"></dl>
+  </section>
+
+  <section class="section shell" id="features" aria-labelledby="feat-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Features</p>
+        <h2 id="feat-title">자막 하나 만드는 데 필요한 것들</h2>
+        <p class="section__desc">인식만 잘해서는 부족합니다. 무성 영상, 긴 강의, 실시간 회의까지 같은 명령 체계로 다룹니다.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <span class="card__tag">01 · 4 포맷</span>
+        <h3>한 번에 네 가지</h3>
+        <p>SRT는 재생기·유튜브 업로드, VTT는 웹 플레이어, MD는 노션·옵시디언, HTML은 링크로 공유하는 자막 뷰어.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">02 · 무성 영상</span>
+        <h3>음성이 없으면 장면으로</h3>
+        <p><code>--mode auto</code>는 음성 트랙·발화 유무를 먼저 확인하고, 없으면 장면 전환을 감지해 프레임 자막을 만듭니다.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">03 · 실시간</span>
+        <h3>마이크로 바로</h3>
+        <p><code>realtime-stt</code>는 Silero VAD로 발화 구간만 잘라 faster-whisper에 넘깁니다. 회의·강의 즉시 자막.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">04 · 임베드</span>
+        <h3>파형·오디오 내장</h3>
+        <p>HTML 자막에 파형 이미지를 넣고, 10분 이하 음성은 재생용 오디오까지 data URI로 넣습니다.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">05 · 한국어</span>
+        <h3>한국어 기본값</h3>
+        <p>언어 기본값은 <code>ko</code>. <code>--language auto</code>로 100여 개 언어 자동 감지.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">06 · 검수</span>
+        <h3>자막 품질 게이트</h3>
+        <p>CPS·줄 길이·시간 역전·특수문자 이스케이프를 스크립트로 검사합니다. 스킬 <code>subtitle-qa</code>가 기준을 들고 있습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section shell" id="pipeline" aria-labelledby="pipe-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Pipeline</p>
+        <h2 id="pipe-title">입력에서 파일까지, 세 단계</h2>
+      </div>
+      <p class="section__aside">faster-whisper 모델은 첫 실행 때 자동으로 내려받습니다(small 약 500MB). 이후에는 오프라인.</p>
+    </div>
+
+    <div class="split">
+      <pre class="code"><code><span class="c"># subtitle-gen: 입력 판별 → 인식/장면분석 → 4포맷 저장</span>
+입력 (mp4·mp3·wav·m4a·URL)
+   │
+   ├─ URL ────────── yt-dlp 로 오디오/영상 수신
+   │
+   ├─ 음성 트랙 있음 ─ faster-whisper (VAD 필터)
+   │                     └ 발화 없음 → 장면 분석
+   │
+   └─ 음성 트랙 없음 ─ ffmpeg scene detect
+                         └ 전환 없음 → 고정 간격 폴백
+
+출력: .srt  .vtt  .md  .html
+      (+ HTML: 파형·오디오 임베드)</code></pre>
+      <ul class="notes">
+        <li><b>로컬 처리</b> 음성·영상이 외부 서버로 전송되지 않습니다. 유튜브 URL만 다운로드가 발생합니다.</li>
+        <li><b>환각 방지</b> VAD 필터로 무음 구간을 건너뛰고, 발화가 없으면 빈 자막 대신 장면 분석으로 전환합니다.</li>
+        <li><b>긴 강의</b> 세그먼트 스트리밍으로 처리하며 진행률을 콘솔에 표시합니다.</li>
+        <li><b>GPU</b> <code>--device cuda --compute float16</code>로 전환. NVIDIA는 <code>.[gpu]</code> extras.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section shell" id="cli" aria-labelledby="cli-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Quickstart</p>
+        <h2 id="cli-title">설치 두 줄, 자막 한 줄</h2>
+      </div>
+    </div>
+
+    <div class="split">
+      <pre class="code"><code><span class="c"># 1) 설치</span>
+git clone https://github.com/changgi/whisper-subtitle-kit
+cd whisper-subtitle-kit
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e <span class="s">"."</span>
+
+<span class="c"># 2) 자막 생성</span>
+subtitle-gen <span class="s">"강의영상.mp4"</span>          <span class="c"># 4포맷 동시</span>
+subtitle-gen <span class="s">"https://youtu.be/XXXX"</span> -o 유튜브자막
+subtitle-gen <span class="s">"무성필름.mp4"</span>           <span class="c"># 자동 시각 분석</span>
+
+<span class="c"># 3) 실시간 인식</span>
+realtime-stt --model medium --device cuda</code></pre>
+      <ul class="notes">
+        <li><b>ffmpeg 필요</b> 유튜브·시각 분석·임베드에 사용합니다. <code>winget install Gyan.FFmpeg</code> / <code>brew install ffmpeg</code>.</li>
+        <li><b>한국어 품질</b> 강의는 <code>small</code> 이상, 긴 영상은 GPU + <code>medium</code>을 권합니다.</li>
+        <li><b>저작권</b> 유튜브 콘텐츠는 권한이 있는 영상(본인 채널·내부 교육)에만 사용하세요.</li>
+        <li><b>검수</b> 생성 후 <code>python3 scripts/subtitle_qa.py 출력.srt</code>로 품질 게이트를 통과시키세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section shell" id="skills" aria-labelledby="skills-title">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Skills &amp; harness</p>
+        <h2 id="skills-title">에이전트가 같은 절차로 자막을 만들게</h2>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="card__tag">skills/lecture-subtitle</span>
+        <h3>강의 자막 제작 스킬</h3>
+        <p>입력 확인 → 모델 선택 → 생성 → 검수까지 한 절차. 무성 영상 판별 기준 포함.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">skills/subtitle-qa</span>
+        <h3>자막 검수 스킬</h3>
+        <p>CPS·줄 길이·겹침·시간 역전·특수문자 규칙과 반려 기준. 납품 전 체크리스트.</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">scripts/quality_gate.py</span>
+        <h3>품질 하네스</h3>
+        <p>패키지 구문·테스트·자막 규칙·문서 규칙·비밀키를 한 명령으로 검사합니다.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <p style="margin:0">
+      <strong>whisper-subtitle-kit</strong> · MIT License · © <span id="year">2026</span> 송창기
+    </p>
+    <nav class="footer__links" aria-label="바깥 링크">
+      <a href="https://github.com/changgi/whisper-subtitle-kit">저장소</a>
+      <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a>
+      <a href="https://github.com/snakers4/silero-vad">Silero VAD</a>
+      <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
