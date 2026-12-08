@@ -18,6 +18,26 @@
 <link rel="canonical" href="https://whisper.archives.ai.kr/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/app.css">
+<style>
+  /* 🔗 이어서 분석 — 11종 공통 연계 띠 (2026-12-08) */
+  .xhand{--xh-acc:#5cd7f0;--xh-line:rgba(255,255,255,.22);--xh-bg:rgba(92,215,240,.07);display:flex;flex-wrap:wrap;gap:10px 16px;
+    align-items:center;box-sizing:border-box;width:100%;max-width:100%;margin:22px 0 0;padding:14px 16px;
+    border:1px solid var(--xh-line);border-left:3px solid var(--xh-acc);border-radius:12px;
+    background:var(--xh-bg);color:inherit;font-size:15px;line-height:1.55}
+  .xhand__head{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;flex:1 1 320px;min-width:0}
+  .xhand__tag{font-weight:800;color:var(--xh-acc);white-space:nowrap}
+  .xhand__ctx{opacity:.94;overflow-wrap:anywhere}
+  .xhand__note{margin:0;flex:1 1 100%;font-size:14px;opacity:.92;overflow-wrap:anywhere}
+  .xhand__note[hidden]{display:none}
+  .xhand__links{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .xhand a{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border-radius:999px;
+    border:1px solid var(--xh-line);color:inherit;font-size:14px;font-weight:700;text-decoration:none;
+    transition:border-color .18s,color .18s,background-color .18s}
+  .xhand a:hover,.xhand a:focus-visible{border-color:var(--xh-acc);color:var(--xh-acc);background:rgba(127,127,127,.08)}
+  .xhand a:focus-visible{outline:2px solid var(--xh-acc);outline-offset:2px}
+  @media (max-width:640px){.xhand{padding:12px;font-size:14.5px}.xhand a{font-size:13.5px;padding:8px 12px}}
+  @media (prefers-reduced-motion:reduce){.xhand a{transition:none}}
+</style>
 </head>
 <body>
 
@@ -160,6 +180,16 @@
     </div>
   </section>
 
+  <div class="shell">
+    <div class="xhand" id="xhand">
+      <p class="xhand__head"><span class="xhand__tag">🔗 이어서</span> <span class="xhand__ctx" id="xhandCtx">자막 제작·검수에서 이어가기</span></p>
+      <ul class="xhand__links">
+        <li><a id="xh-cbi" href="https://cbi.archives.ai.kr/?inspect=reels">🎞️ 필름·릴 프레임 판독 ↗</a></li>
+      </ul>
+      <p class="xhand__note" id="xhandNote" hidden></p>
+    </div>
+  </div>
+
   <section class="section shell" id="pipeline" aria-labelledby="pipe-title">
     <div class="section__head">
       <div>
@@ -266,5 +296,59 @@ realtime-stt --model medium --device cuda</code></pre>
 </footer>
 
 <script src="assets/app.js" defer></script>
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g3" defer></script>
+<script>
+/* 🔗 이어서 분석 — ?q= / ?inspect= 계약 (2026-12-08)
+   ?q=<문구>       이 도구가 검색·필터를 가진 경우 그 문구로 바로 좁힌다. 없으면 '이어받은 질의'로만 남긴다.
+   ?inspect=<값>   이 도구의 특정 구역·샘플·실험실을 바로 연다.
+   값은 제어문자를 지우고 120자로 자르며, 화면에는 textContent 로만 넣는다. */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function clean(v) {
+    return (v == null ? "" : String(v)).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+  }
+  function link(base, param, val) {
+    if (!val) return base;
+    return base + (base.indexOf("?") >= 0 ? "&" : "?") + param + "=" + encodeURIComponent(val);
+  }
+  var ctx = $("xhandCtx"), note = $("xhandNote");
+  var INQ = "", INI = "";
+  try {
+    var sp = new URLSearchParams(location.search);
+    INQ = clean(sp.get("q"));
+    INI = clean(sp.get("inspect"));
+  } catch (e) { /* 옛 브라우저·깨진 URL: 기본 화면 그대로 */ }
+  function term() { return ""; }
+  function say(t) { if (!note) return; note.textContent = t || ""; note.hidden = !t; }
+  function paint() {
+    var t = clean(term());
+    var carry = INQ || t;
+    if (ctx) {
+      ctx.textContent = INQ
+        ? ("이어받은 질의 “" + INQ + "”" + (t && t !== INQ ? " · 지금 “" + t + "”" : ""))
+        : (t ? "지금 “" + t + "”" : "자막 제작·검수에서 이어가기");
+    }
+    
+  }
+
+  function start() {
+    paint();
+    
+    if (INQ || INI) {
+say(INQ
+        ? "이어받은 “" + INQ + "” — 같은 구간을 자막 검수 기준으로 삼으세요. 무성 필름이면 프레임 판독으로 이어가면 됩니다."
+        : "이어받은 지시 — 자막을 만든 뒤 검수 절차로 바로 갑니다.");
+      if (INI === "qa") {
+        var qa = $("skills");
+        if (qa && qa.scrollIntoView) setTimeout(function () { qa.scrollIntoView({ behavior: "auto", block: "start" }); }, 150);
+      }
+    }
+  }
+  if (document.readyState === "complete") { setTimeout(start, 80); }
+  else { window.addEventListener("load", function () { setTimeout(start, 80); }); }
+})();
+</script>
+
 </body>
 </html>

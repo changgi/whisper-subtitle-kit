@@ -147,3 +147,18 @@ python3 scripts/quality_gate.py --quick    # 문서·구문만
 MIT License · © 2026 송창기
 
 참고 프로젝트: [faster-whisper](https://github.com/SYSTRAN/faster-whisper) · [silero-vad](https://github.com/snakers4/silero-vad) · [yt-dlp](https://github.com/yt-dlp/yt-dlp)
+
+<!-- handoff:start -->
+## 이어서 분석 — 제품군 연계 (`hub-nav` · `?q=` · `?inspect=`)
+
+이 사이트는 `hub/hub-nav.js`(제품군 **G3**)를 쓰고, 아래 형제 도구로 맥락을 넘긴다.
+자막 생성·검수 → 필름·릴 프레임 판독.
+
+| 도구 | 주소 | 넘기는 값 |
+|---|---|---|
+| cbi-reel-scanner | https://cbi.archives.ai.kr/?inspect=reels | `?inspect=reels` |
+
+받는 쪽 규칙은 같다 — `?q=<문구>`는 120자로 자르고 제어문자를 지운 뒤 화면에는 `textContent`로만 넣는다.
+검색·필터가 있는 도구는 그 문구로 바로 좁히고, 없으면 「이어받은 질의」로만 남긴다.
+`?inspect=<값>`은 그 도구의 특정 구역·샘플·실험실을 바로 연다.
+<!-- handoff:end -->
