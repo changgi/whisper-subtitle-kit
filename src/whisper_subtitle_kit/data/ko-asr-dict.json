@@ -1,0 +1,1020 @@
+{
+  "schema": "ko-asr-dict/1",
+  "version": "2026.12.09",
+  "language": "ko",
+  "domain": [
+    "AI",
+    "IT",
+    "기록관리",
+    "공공",
+    "실무"
+  ],
+  "updated": "2026-12-09T21:44:41+09:00",
+  "about": "한국어 Whisper(faster-whisper) 오인식 누적 사전. wrong=Whisper가 실제로 뱉은 표기, right=바른 표기. guards의 term은 어떤 규칙도 건드리지 못하는 보호어(고유명사·기관명)이고, variants는 그 보호어로 되돌릴 오인식이다. 새 항목은 ko-dict add / ko-dict guard 로만 추가한다(수기 편집 금지).",
+  "rules": [
+    {
+      "wrong": "드RAG",
+      "right": "드래그",
+      "domain": "IT",
+      "boundary": "none",
+      "risk": "low",
+      "note": "한글+영문 혼용. Whisper가 영어 토큰으로 튐",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "드레그",
+      "right": "드래그",
+      "domain": "IT",
+      "risk": "low",
+      "note": "ㅐ/ㅔ 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "데시보드",
+      "right": "대시보드",
+      "domain": "IT",
+      "risk": "low",
+      "note": "ㅐ/ㅔ 혼동 — 대시보드",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "대쉬보드",
+      "right": "대시보드",
+      "domain": "IT",
+      "risk": "low",
+      "note": "쉬/시 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "장기기업",
+      "right": "장기 기억",
+      "domain": "AI",
+      "risk": "medium",
+      "note": "장기 기억(long-term memory) 문맥. '장기 기업'으로 읽어야 하는 자료면 ko-dict disable 장기기업",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "구글크라우드",
+      "right": "구글 클라우드",
+      "domain": "IT",
+      "risk": "low",
+      "note": "붙여쓰기 + 크라우드/클라우드 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "구글 크라우드",
+      "right": "구글 클라우드",
+      "domain": "IT",
+      "risk": "low",
+      "note": "크라우드/클라우드 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "파인 튜닝",
+      "right": "파인튜닝",
+      "domain": "AI",
+      "risk": "low",
+      "note": "띄어쓰기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "파인트닝",
+      "right": "파인튜닝",
+      "domain": "AI",
+      "risk": "low",
+      "note": "음절 누락",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "콘텍스트",
+      "right": "컨텍스트",
+      "domain": "AI",
+      "risk": "low",
+      "note": "콘/컨 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "할루시네이숀",
+      "right": "할루시네이션",
+      "domain": "AI",
+      "risk": "low",
+      "note": "숀/션 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "리트리벌 증강 생성",
+      "right": "검색 증강 생성",
+      "domain": "AI",
+      "risk": "medium",
+      "note": "RAG 한국어 표기. 리트리버(dog)와 구분",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "프롬프드",
+      "right": "프롬프트",
+      "domain": "AI",
+      "risk": "low",
+      "note": "받침 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "프로프트",
+      "right": "프롬프트",
+      "domain": "AI",
+      "risk": "low",
+      "note": "음절 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "엠베딩",
+      "right": "임베딩",
+      "domain": "AI",
+      "risk": "low",
+      "note": "엠/임 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "오픈에이아이",
+      "right": "OpenAI",
+      "domain": "AI",
+      "boundary": "none",
+      "risk": "low",
+      "note": "고유명사는 영문 표기로",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "챗 지피티",
+      "right": "챗GPT",
+      "domain": "AI",
+      "boundary": "none",
+      "risk": "low",
+      "note": "제품명",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "챗지피티",
+      "right": "챗GPT",
+      "domain": "AI",
+      "boundary": "none",
+      "risk": "low",
+      "note": "제품명",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "엘엘엠",
+      "right": "LLM",
+      "domain": "AI",
+      "risk": "low",
+      "note": "약어는 영문으로",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "엠씨피",
+      "right": "MCP",
+      "domain": "AI",
+      "risk": "low",
+      "note": "Model Context Protocol",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "에이피아이",
+      "right": "API",
+      "domain": "IT",
+      "risk": "low",
+      "note": "약어",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "지피유",
+      "right": "GPU",
+      "domain": "IT",
+      "risk": "low",
+      "note": "약어",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "쿠다",
+      "right": "CUDA",
+      "domain": "IT",
+      "risk": "medium",
+      "note": "GPU 연산 플랫폼. 인명 '쿠다'가 나오는 자료면 disable",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "벡터 디비",
+      "right": "벡터 DB",
+      "domain": "AI",
+      "risk": "low",
+      "note": "DB 약어",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "유투브",
+      "right": "유튜브",
+      "domain": "실무",
+      "risk": "low",
+      "note": "가장 흔한 한국어 오인식",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "유튜부",
+      "right": "유튜브",
+      "domain": "실무",
+      "risk": "low",
+      "note": "받침 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "릴즈",
+      "right": "릴스",
+      "domain": "실무",
+      "risk": "low",
+      "note": "인스타 릴스",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "깃헙",
+      "right": "깃허브",
+      "domain": "IT",
+      "risk": "low",
+      "note": "축약형이 굳어짐",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "길허브",
+      "right": "깃허브",
+      "domain": "IT",
+      "risk": "low",
+      "note": "ㄱ/ㄹ 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "버슬",
+      "right": "버셀",
+      "domain": "IT",
+      "risk": "medium",
+      "note": "Vercel",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "벌셀",
+      "right": "버셀",
+      "domain": "IT",
+      "risk": "medium",
+      "note": "Vercel",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "수파베이스",
+      "right": "Supabase",
+      "domain": "IT",
+      "boundary": "none",
+      "risk": "low",
+      "note": "제품명은 영문 표기로",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "슈파베이스",
+      "right": "Supabase",
+      "domain": "IT",
+      "boundary": "none",
+      "risk": "low",
+      "note": "제품명",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "수파 베이스",
+      "right": "Supabase",
+      "domain": "IT",
+      "boundary": "none",
+      "risk": "low",
+      "note": "제품명",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "넥스트제이에스",
+      "right": "Next.js",
+      "domain": "IT",
+      "boundary": "none",
+      "risk": "low",
+      "note": "프레임워크명",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "레퍼지토리",
+      "right": "리포지토리",
+      "domain": "IT",
+      "risk": "low",
+      "note": "레퍼/리퍼 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "리퍼지토리",
+      "right": "리포지토리",
+      "domain": "IT",
+      "risk": "low",
+      "note": "레퍼/리퍼 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "풀 리퀘스터",
+      "right": "풀 리퀘스트",
+      "domain": "IT",
+      "risk": "low",
+      "note": "받침 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "엑션",
+      "right": "액션",
+      "domain": "IT",
+      "risk": "low",
+      "note": "엑/액 혼동(GitHub Actions)",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "시퀸스",
+      "right": "시퀀스",
+      "domain": "IT",
+      "risk": "low",
+      "note": "ㅙ/ㅝ 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "타임 라인",
+      "right": "타임라인",
+      "domain": "IT",
+      "risk": "low",
+      "note": "띄어쓰기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "유티에프8",
+      "right": "UTF-8",
+      "domain": "IT",
+      "boundary": "none",
+      "risk": "low",
+      "note": "인코딩 이름",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "유티에프 에잇",
+      "right": "UTF-8",
+      "domain": "IT",
+      "boundary": "none",
+      "risk": "low",
+      "note": "인코딩 이름",
+      "enabled": true,
+      "hits": 0,
+      "context": []
+    },
+    {
+      "wrong": "에스알티",
+      "right": "SRT",
+      "domain": "실무",
+      "risk": "low",
+      "note": "자막 포맷",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "브이티티",
+      "right": "VTT",
+      "domain": "실무",
+      "risk": "low",
+      "note": "자막 포맷",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "써버",
+      "right": "서버",
+      "domain": "IT",
+      "risk": "low",
+      "note": "ㅆ/ㅅ 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "빌두",
+      "right": "빌드",
+      "domain": "IT",
+      "risk": "low",
+      "note": "받침 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "데이타",
+      "right": "데이터",
+      "domain": "IT",
+      "risk": "low",
+      "note": "데이타/데이터(외래어 표기법)",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "메타 데이터",
+      "right": "메타데이터",
+      "domain": "기록관리",
+      "risk": "low",
+      "note": "표준 용어 표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "전자 기록",
+      "right": "전자기록",
+      "domain": "기록관리",
+      "risk": "medium",
+      "note": "'전자 기록'이라는 일반 서술이면 disable",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "보존 기간",
+      "right": "보존기간",
+      "domain": "기록관리",
+      "risk": "medium",
+      "note": "법령·지침 표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "소장쳐",
+      "right": "소장처",
+      "domain": "기록관리",
+      "risk": "low",
+      "note": "ㅕ/ㅓ 혼동",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "게제",
+      "right": "게재",
+      "domain": "실무",
+      "risk": "low",
+      "note": "ㅔ/ㅐ 혼동 — 논문·도록 게재",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "발간 등록 번호",
+      "right": "발간등록번호",
+      "domain": "공공",
+      "risk": "low",
+      "note": "표준 용어 표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "금융 정보 분석원",
+      "right": "금융정보분석원",
+      "domain": "공공",
+      "risk": "low",
+      "note": "기관명 표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "행정 안전부",
+      "right": "행정안전부",
+      "domain": "공공",
+      "risk": "low",
+      "note": "기관명 표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "개인 정보",
+      "right": "개인정보",
+      "domain": "공공",
+      "risk": "medium",
+      "note": "'개인 정보'라는 일반 서술이면 disable",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "정보 공개",
+      "right": "정보공개",
+      "domain": "공공",
+      "risk": "medium",
+      "note": "제도명 표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "공공 기관",
+      "right": "공공기관",
+      "domain": "공공",
+      "risk": "medium",
+      "note": "제도명 표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "마이크로 소프트",
+      "right": "마이크로소프트",
+      "domain": "실무",
+      "risk": "low",
+      "note": "회사명 표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "스프레드 시트",
+      "right": "스프레드시트",
+      "domain": "실무",
+      "risk": "low",
+      "note": "표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "프리미어프로",
+      "right": "프리미어 프로",
+      "domain": "실무",
+      "risk": "low",
+      "note": "제품명 띄어쓰기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "에프터이펙트",
+      "right": "애프터 이펙트",
+      "domain": "실무",
+      "risk": "low",
+      "note": "제품명 표기",
+      "enabled": true,
+      "hits": 0,
+      "boundary": "word",
+      "context": []
+    },
+    {
+      "wrong": "장기 기업",
+      "right": "장기 기억",
+      "domain": "AI",
+      "boundary": "word",
+      "context": [],
+      "risk": "medium",
+      "note": "실측: faster-whisper tiny가 TTS 강의에서 띄어 쓴 형태로 뱉음(2026-12-09 E2E)",
+      "enabled": true,
+      "hits": 0,
+      "added": "2026-12-09"
+    },
+    {
+      "wrong": "기록 관리",
+      "right": "기록관리",
+      "domain": "기록관리",
+      "boundary": "word",
+      "context": [],
+      "risk": "medium",
+      "note": "실측: Whisper가 띄어 씀(동사구 '기록 관리하다'와 구분 필요)",
+      "enabled": true,
+      "hits": 0,
+      "added": "2026-12-09"
+    }
+  ],
+  "guards": [
+    {
+      "term": "피클",
+      "variants": [],
+      "note": "앱 브랜드(Pickle). 한글 표기는 '피클'로 고정 — 어떤 규칙도 건드리지 않는다",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "국가기록원",
+      "variants": [
+        "국가 기록원",
+        "국가기록언",
+        "국립 기록원"
+      ],
+      "note": "기관명",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "아카이브",
+      "variants": [
+        "아카이부",
+        "알카이브",
+        "아카이븐"
+      ],
+      "note": "기록관리 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "금융정보분석원",
+      "variants": [
+        "코퓨"
+      ],
+      "note": "기관명(영문 약칭 포함)",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "행정안전부",
+      "variants": [],
+      "note": "기관명",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "한국학중앙연구원",
+      "variants": [
+        "한국학 중앙 연구원"
+      ],
+      "note": "기관명",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "고문서",
+      "variants": [],
+      "note": "연구 주제어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "기록물",
+      "variants": [],
+      "note": "기록관리 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "기록관리",
+      "variants": [],
+      "note": "기록관리 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "보존기간",
+      "variants": [],
+      "note": "법령 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "이관",
+      "variants": [],
+      "note": "기록관리 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "인수인계",
+      "variants": [],
+      "note": "실무 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "처분",
+      "variants": [],
+      "note": "기록관리 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "메타데이터",
+      "variants": [],
+      "note": "표준 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "전자기록",
+      "variants": [],
+      "note": "표준 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "개인정보",
+      "variants": [],
+      "note": "법령 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "정보공개",
+      "variants": [],
+      "note": "제도명",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "공공기관",
+      "variants": [],
+      "note": "제도명",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "발간등록번호",
+      "variants": [],
+      "note": "표준 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "검색도구",
+      "variants": [
+        "파인딩 에이드",
+        "파인딩에이드"
+      ],
+      "note": "finding aid 의 한국어 표기",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "프롬프트",
+      "variants": [],
+      "note": "AI 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "프롬프트 엔지니어링",
+      "variants": [
+        "프롬프트 엔지니어 링"
+      ],
+      "note": "AI 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "파인튜닝",
+      "variants": [],
+      "note": "AI 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "임베딩",
+      "variants": [],
+      "note": "AI 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "할루시네이션",
+      "variants": [],
+      "note": "AI 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "컨텍스트",
+      "variants": [],
+      "note": "AI 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "에이전트",
+      "variants": [
+        "에이젼트",
+        "에이젠트"
+      ],
+      "note": "AI 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "파이프라인",
+      "variants": [
+        "파이프 라인"
+      ],
+      "note": "제작 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "워크플로",
+      "variants": [
+        "워크 플로"
+      ],
+      "note": "제작 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "리포지토리",
+      "variants": [],
+      "note": "개발 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "시퀀스",
+      "variants": [],
+      "note": "편집 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "타임라인",
+      "variants": [],
+      "note": "편집 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "자막",
+      "variants": [],
+      "note": "제작 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "내레이션",
+      "variants": [
+        "나레이션"
+      ],
+      "note": "제작 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "대시보드",
+      "variants": [],
+      "note": "IT 기본 용어",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "Supabase",
+      "variants": [],
+      "note": "제품명",
+      "enabled": true,
+      "hits": 0
+    },
+    {
+      "term": "Vercel",
+      "variants": [],
+      "note": "제품명",
+      "enabled": true,
+      "hits": 0
+    }
+  ]
+}

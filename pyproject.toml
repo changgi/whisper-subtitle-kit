@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "whisper-subtitle-kit"
-version = "1.1.0"
-description = "faster-whisper 기반 한국어 자막 생성(SRT/VTT/MD/HTML) 및 실시간 음성인식 도구"
+version = "1.2.0"
+description = "faster-whisper 기반 한국어 자막 생성(SRT/VTT/MD/HTML)·실시간 음성인식·한글 오인식 누적 사전 보정 도구"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -35,6 +35,8 @@ gpu = [
 [project.scripts]
 subtitle-gen = "whisper_subtitle_kit.cli:main"
 realtime-stt = "whisper_subtitle_kit.realtime:run"
+subtitle-fix = "whisper_subtitle_kit.ko_cli:fix_main"
+ko-dict = "whisper_subtitle_kit.ko_cli:dict_main"
 
 [project.urls]
 Repository = "https://github.com/changgi/whisper-subtitle-kit"
@@ -42,6 +44,9 @@ Documentation = "https://whisper.archives.ai.kr"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+whisper_subtitle_kit = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -177,6 +177,11 @@
         <h3>자막 품질 게이트</h3>
         <p>CPS·줄 길이·시간 역전·특수문자 이스케이프를 스크립트로 검사합니다. 스킬 <code>subtitle-qa</code>가 기준을 들고 있습니다.</p>
       </article>
+      <article class="card">
+        <span class="card__tag">07 · 오인식 사전</span>
+        <h3>틀린 말은 사전이 기억한다</h3>
+        <p><code>데시보드→대시보드</code>, <code>드RAG→드래그</code>처럼 Whisper가 반복해 틀리는 말을 <code>ko-asr-dict</code>에 쌓고, SRT·VTT를 타임코드 그대로 고칩니다. 고친 내역은 리포트로 남습니다.</p>
+      </article>
     </div>
   </section>
 
@@ -272,9 +277,14 @@ realtime-stt --model medium --device cuda</code></pre>
         <p>CPS·줄 길이·겹침·시간 역전·특수문자 규칙과 반려 기준. 납품 전 체크리스트.</p>
       </article>
       <article class="card">
+        <span class="card__tag">skills/ko-asr-fix</span>
+        <h3>오인식 사전 스킬</h3>
+        <p>보정 → 후보 찾기 → 사전 누적 → 자동화. 보호어(고유명사·기관명)와 과보정 방지 규칙 포함.</p>
+      </article>
+      <article class="card">
         <span class="card__tag">scripts/quality_gate.py</span>
         <h3>품질 하네스</h3>
-        <p>패키지 구문·테스트·자막 규칙·문서 규칙·비밀키를 한 명령으로 검사합니다.</p>
+        <p>패키지 구문·테스트·자막 규칙·한글 오인식 보정·문서 규칙·비밀키를 한 명령으로 검사합니다.</p>
       </article>
     </div>
   </section>

@@ -44,6 +44,9 @@ def gate_layout():
     g = Gate("layout", "패키지·스킬·문서")
     for rel in ("README.md", "LICENSE", "pyproject.toml",
                 "src/whisper_subtitle_kit/cli.py", "src/whisper_subtitle_kit/formats.py",
+                "src/whisper_subtitle_kit/ko_asr.py", "src/whisper_subtitle_kit/ko_cli.py",
+                "src/whisper_subtitle_kit/data/ko-asr-dict.json",
+                "scripts/ko_asr_fix.py", "scripts/ko_dict.py",
                 "scripts/subtitle_qa.py", "scripts/build_demo_data.py",
                 "docs/index.html", "docs/data/demo.json", "docs/og.png", "docs/favicon.svg"):
         g.check((ROOT / rel).exists(), rel)
@@ -171,13 +174,78 @@ def gate_secrets():
     return g
 
 
+def gate_koasr():
+    """한글 오인식 누적 사전 — 사전이 유효하고, 실제 자막의 오류가 0이 되는지."""
+    g = Gate("koasr", "한글 오인식 사전·보정 실동작")
+    sys.path.insert(0, str(ROOT / "src"))
+    try:
+        from whisper_subtitle_kit import ko_asr
+
+        data, path = ko_asr.load_dict(ROOT / "src" / "whisper_subtitle_kit" / "data" / "ko-asr-dict.json")
+        errors, _warn = ko_asr.validate_dict(data)
+        g.check(not errors, f"사전 유효 (오류 {len(errors)}) {path.name}")
+        total = len(data["rules"]) + len(data["guards"])
+        g.check(total >= 90, f"사전 항목 {total}개 (규칙 {len(data['rules'])} · 보호어 {len(data['guards'])})")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "whisper.srt"
+            src.write_text(
+                "1\n00:00:00,000 --> 00:00:03,000\n"
+                "데시보드를 열어 장기기업 기능을 봅니다\n\n"
+                "2\n00:00:03,200 --> 00:00:06,400\n"
+                "유투브에 올린 드RAG 영상과 구글크라우드를 확인합니다\n\n"
+                "3\n00:00:06,600 --> 00:00:09,000\n"
+                "국가 기록원 아카이부 기록물을 피클에 넣습니다\n",
+                encoding="utf-8")
+            out = Path(tmp) / "fixed.srt"
+            proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "ko_asr_fix.py"),
+                                   str(src), "-o", str(out), "--suggest"],
+                                  capture_output=True, text=True)
+            g.check(proc.returncode == 0, "보정 실행 " + (proc.stdout.strip().splitlines() or [""])[0][:80])
+            text = out.read_text(encoding="utf-8")
+            for bad in ("데시보드", "장기기업", "유투브", "드RAG", "구글크라우드", "아카이부"):
+                g.check(bad not in text, f"오인식 제거: {bad}")
+            for good in ("대시보드", "장기 기억", "유튜브", "드래그", "구글 클라우드",
+                         "국가기록원", "아카이브", "피클"):
+                g.check(good in text, f"바른 표기: {good}")
+            times_src = [ln for ln in src.read_text(encoding="utf-8").splitlines() if "-->" in ln]
+            times_out = [ln for ln in text.splitlines() if "-->" in ln]
+            g.check(times_src == times_out, "타임코드 바이트 동일")
+            g.check(not out.read_bytes().startswith(b"\xef\xbb\xbf"), "BOM 없는 UTF-8")
+            rep_path = Path(str(out) + ".ko-fix.json")
+            g.check(rep_path.exists(), "변경 리포트 JSON")
+            if rep_path.exists():
+                rep = json.loads(rep_path.read_text(encoding="utf-8"))
+                g.check(rep["changed_cues"] == 3 and rep["edits"] >= 6,
+                        f"리포트 수치 큐 {rep['changed_cues']} · {rep['edits']}곳")
+                g.check(Path(str(out) + ".ko-fix.md").exists(), "Markdown 리포트")
+            qa = subprocess.run([sys.executable, str(ROOT / "scripts" / "subtitle_qa.py"), str(out)],
+                                capture_output=True, text=True)
+            g.check(qa.returncode == 0, "보정본 자막 QA 통과")
+
+            # 사전 관리 CLI 가 실제로 사전을 늘리는지
+            tmpdict = Path(tmp) / "d.json"
+            tmpdict.write_text(json.dumps({"schema": ko_asr.SCHEMA_DICT, "rules": [], "guards": []}),
+                               encoding="utf-8")
+            add = subprocess.run([sys.executable, str(ROOT / "scripts" / "ko_dict.py"),
+                                  "--dict", str(tmpdict), "add", "데시보드", "대시보드",
+                                  "--domain", "IT"], capture_output=True, text=True)
+            g.check(add.returncode == 0, "ko-dict add")
+            val = subprocess.run([sys.executable, str(ROOT / "scripts" / "ko_dict.py"),
+                                  "--dict", str(tmpdict), "validate"], capture_output=True, text=True)
+            g.check(val.returncode == 0, "ko-dict validate")
+    except Exception as exc:  # noqa: BLE001
+        g.check(False, f"예외: {exc}")
+    return g
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     args = ap.parse_args(argv[1:])
     gates = [gate_layout(), gate_syntax()]
-    gates += [gate_docs(), gate_secrets()] if args.quick else [
-        gate_tests(), gate_subtitle(), gate_docs(), gate_secrets()
+    gates += [gate_docs(), gate_secrets(), gate_koasr()] if args.quick else [
+        gate_tests(), gate_subtitle(), gate_koasr(), gate_docs(), gate_secrets()
     ]
     total = sum(len(g.checks) for g in gates)
     passed = sum(1 for g in gates for ok, _ in g.checks if ok)

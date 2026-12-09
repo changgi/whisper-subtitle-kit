@@ -1,15 +1,18 @@
 """자막 생성 CLI: mp4 / 음성파일 / 유튜브 URL -> SRT + VTT + MD + HTML.
 
 음성이 없는(무성) 영상은 장면 전환 감지 기반 시각 분석으로 자동 전환한다.
+한국어 인식 결과는 기본으로 오인식 사전(ko-asr-dict)을 거친다(--no-fix-ko 로 끔).
 
 사용법:
     subtitle-gen "C:\\videos\\강의영상.mp4"
     subtitle-gen "https://www.youtube.com/watch?v=XXXXXXX" -o 유튜브자막
     subtitle-gen "무성필름.mp4"                    # 음성 없음 -> 자동 시각 분석
     subtitle-gen "필름.mp4" --mode visual          # 시각 분석 강제
+    subtitle-gen "강의.mp4" --no-fix-ko            # 사전 보정 없이 원본 인식 그대로
 """
 
 import argparse
+import json
 import os
 import sys
 import tempfile
@@ -17,6 +20,60 @@ import tempfile
 from .downloader import is_url, download_audio, download_video
 from .formats import save_all
 from . import visual
+
+
+def _apply_ko_fix(segs, args, base: str, detected: str):
+    """한국어 인식 결과를 오인식 사전으로 보정한다(타임코드는 그대로).
+
+    바뀐 큐만 갈아 끼우고, 어떤 규칙이 몇 번 걸렸는지 JSON 리포트로 남긴다.
+    보정은 인식 결과에만 적용한다 — 시각 분석(장면 설명)은 ASR 오류가 아니다.
+    """
+    if detected == "visual" or args.language != "ko" or not args.fix_ko:
+        return segs
+    try:
+        from .ko_asr import Corrector, load_dict
+
+        data, dict_path = load_dict(args.ko_dict)
+        corrector = Corrector(data, max_risk=args.ko_max_risk)
+    except Exception as exc:  # 사전 문제로 자막 생성 자체를 막지는 않는다
+        print(f"참고: 오인식 사전을 읽지 못해 원본 인식을 유지합니다 ({exc})")
+        return segs
+
+    changed, edits = 0, 0
+    for seg in segs:
+        new, e = corrector.fix_line_with_markup(seg["text"])
+        if e:
+            changed += 1
+            edits += len(e)
+            seg["text"] = new
+
+    report_path = args.ko_report or (base + ".ko-fix.json")
+    report = {
+        "schema": "ko-asr-report/1",
+        "source": "subtitle-gen",
+        "dict": {"path": str(dict_path), "version": data.get("version", ""),
+                 "rules": len(data.get("rules", [])),
+                 "guards": len(data.get("guards", [])),
+                 "max_risk": args.ko_max_risk},
+        "cues": len(segs),
+        "changed_cues": changed,
+        "edits": edits,
+        "counts": corrector.counts(),
+    }
+    try:
+        with open(report_path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    except OSError as exc:
+        print(f"참고: 보정 리포트를 쓰지 못했습니다 ({exc})")
+        return segs
+
+    print(f"한글 오인식 보정: {changed}개 큐 · {edits}곳 "
+          f"(사전 v{data.get('version', '?')}, {len(data.get('rules', []))}규칙) "
+          f"→ {report_path}")
+    for wrong, n in list(corrector.counts().items())[:5]:
+        print(f"  · {wrong} × {n}")
+    return segs
 
 
 def _run_visual(input_path: str, threshold: float):
@@ -77,6 +134,14 @@ def main():
                         help="언어 코드 (기본: ko, 자동감지는 auto)")
     parser.add_argument("-o", "--output", default=None,
                         help="출력 파일 기본이름 (확장자 없이, 예: 강의자막)")
+    parser.add_argument("--fix-ko", dest="fix_ko", action="store_true", default=True,
+                        help="한국어 오인식 사전 보정 (기본 켬)")
+    parser.add_argument("--no-fix-ko", dest="fix_ko", action="store_false",
+                        help="사전 보정 없이 원본 인식 그대로")
+    parser.add_argument("--ko-dict", default=None, help="오인식 사전 경로 (기본: 동봉 사전)")
+    parser.add_argument("--ko-report", default=None, help="보정 리포트 JSON 경로")
+    parser.add_argument("--ko-max-risk", choices=["low", "medium", "high"], default="high",
+                        help="이 위험도까지만 적용 (기본 high)")
     args = parser.parse_args()
 
     language = None if args.language == "auto" else args.language
@@ -89,6 +154,7 @@ def main():
                           else download_audio(args.input, workdir))
             segs, detected = _process(media_path, args, language)
             base = os.path.splitext(args.output or "output")[0]
+            segs = _apply_ko_fix(segs, args, base, detected)
             print("자막 파일 생성 중...")
             save_all(segs, base, base, args.input, detected)
     else:
@@ -97,6 +163,7 @@ def main():
         segs, detected = _process(args.input, args, language)
         base = os.path.splitext(args.output or args.input)[0]
         title = os.path.basename(base)
+        segs = _apply_ko_fix(segs, args, base, detected)
         print("자막 파일 생성 중...")
         save_all(segs, base, title, os.path.basename(args.input), detected)
 

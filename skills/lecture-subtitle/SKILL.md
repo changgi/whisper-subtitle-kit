@@ -17,14 +17,16 @@ description: 강의·연수·회의 영상에서 한국어 자막 4종(SRT·VTT�
 ## 1. 생성
 
 ```bash
-subtitle-gen "강의.mp4"                      # 4포맷 동시
+subtitle-gen "강의.mp4"                      # 4포맷 동시 (한국어는 오인식 사전 자동 보정)
 subtitle-gen "https://youtu.be/XXXX" -o 강의자막
 subtitle-gen "무성필름.mp4"                   # 자동 → 장면 분석
 subtitle-gen "회의.mp4" --model medium --device cuda
+subtitle-gen "강의.mp4" --no-fix-ko           # 사전 보정 없이 원본 인식 그대로
 ```
 
 출력은 입력과 같은 폴더에 `이름.srt/.vtt/.md/.html`. HTML은 파형과(10분 이하) 오디오까지
-내장되어 링크 하나로 공유할 수 있다.
+내장되어 링크 하나로 공유할 수 있다. 한국어 인식 뒤에는 **오인식 누적 사전**(`ko-asr-dict`)을
+자동으로 통과시키고, 바뀐 내역을 `이름.ko-fix.json`에 남긴다(스킬 `ko-asr-fix`).
 
 ## 2. 검수 (생략 금지)
 
@@ -35,6 +37,8 @@ python3 scripts/subtitle_qa.py "강의.srt" --json qa.json
 - 반려되면 **파일을 고치지 말고 원인을 먼저 본다.** CPS 초과는 대부분 인식 오류가 아니라
   자막 분절 문제다(한 큐에 두 문장이 들어감).
 - 장면 분석 결과(`[장면 N]`)는 자막이 아니라 목차다. 사람이 읽을 캡션이 필요하면 별도 작성.
+- 오인식이 남아 있으면 사전 보정을 돌린 뒤 다시 검수한다:
+  `python3 scripts/ko_asr_fix.py 강의.srt --suggest` → `ko-dict suggest`로 후보 확인(스킬 `ko-asr-fix`).
 
 ## 3. 사람이 봐야 하는 것
 
