@@ -129,6 +129,7 @@ whisper-subtitle-kit/
 │   ├── ko_asr.py         # 한글 오인식 사전·보정기(타임코드 보존)
 │   ├── ko_cli.py         # subtitle-fix · ko-dict
 │   ├── data/ko-asr-dict.json  # 누적 사전(규칙·보호어)
+│   ├── audio_io.py       # 오디오 → 16kHz 모노 배열(PyAV 버전 호환 우회)
 │   ├── transcriber.py    # faster-whisper 인식
 │   ├── downloader.py     # yt-dlp 다운로드
 │   ├── formats.py        # SRT·VTT·MD·HTML 저장
@@ -166,7 +167,7 @@ python3 scripts/quality_gate.py --quick    # 문서·구문만
 |---|---|
 | G1 layout | 패키지·스킬·문서 필수 파일 |
 | G2 syntax | src·scripts·tests 구문 |
-| G3 tests | pytest 46 (포맷·QA·시각·오인식 사전) |
+| G3 tests | pytest 51 (포맷·QA·시각·오디오 읽기·오인식 사전) |
 | G4 subtitle | 표본 31자막 생성 → 4포맷 → 자막 QA 통과, 겹친 자막은 반려되는지까지 |
 | G5 koasr | 초기 사전 유효(100항목) · 오인식 6종이 0이 됨 · 타임코드 동일 · 리포트 · QA 통과 |
 | G6 docs | 페이지 규칙 + demo.json 정합(SRT 실제 출력 포함) |
