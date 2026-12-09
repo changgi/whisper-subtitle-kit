@@ -102,7 +102,7 @@ def fix_main(argv: list[str] | None = None) -> int:
                            encoding="utf-8", newline="\n")
 
     md_path = Path(args.report_md) if args.report_md else out.with_suffix(out.suffix + ".ko-fix.md")
-    md_path.write_text(render_report_md(report, data), encoding="utf-8", newline="\n")
+    md_path.write_text(render_report_md(report, report["dict"]), encoding="utf-8", newline="\n")
 
     if args.learn_hits and corrector.hits:
         update_hits(corrector.hits, dict_path)

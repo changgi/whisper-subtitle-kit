@@ -237,8 +237,12 @@ def test_report_markdown(tmp_path):
     src = write(tmp_path, [(0, 2, "데시보드")])
     c = corrector(tmp_path, [rule("데시보드", "대시보드")])
     rep = fix_caption(src, tmp_path / "o.srt", c)
-    md = ko_asr.render_report_md(rep, {"version": "test", "rules": 1})
+    md = ko_asr.render_report_md(rep, {"version": "test", "rules": 1, "guards": 2})
     assert "데시보드→대시보드" in md
+    assert "규칙 1 · 보호어 2" in md
+    # 사전 객체를 통째로 넘겨도 목록을 그대로 찍지 않는다(개수만)
+    md2 = ko_asr.render_report_md(rep, {"version": "t", "rules": [1, 2, 3], "guards": []})
+    assert "규칙 3" in md2 and "wrong" not in md2
 
 
 # ---------------------------------------------------------------- CLI

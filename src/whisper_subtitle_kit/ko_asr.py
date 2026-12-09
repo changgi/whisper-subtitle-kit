@@ -482,6 +482,15 @@ def fix_caption(caption_path: str | Path, out_path: str | Path, corrector: Corre
     }
 
 
+def _count(value) -> int:
+    if isinstance(value, (list, tuple, set, dict)):
+        return len(value)
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 0
+
+
 def render_report_md(report: dict, dict_meta: dict | None = None) -> str:
     lines = ["# 한국어 자막 오인식 보정 리포트", ""]
     lines.append(f"- 원본: `{report['source']}`")
@@ -489,7 +498,9 @@ def render_report_md(report: dict, dict_meta: dict | None = None) -> str:
     lines.append(f"- 인코딩: {report['encoding_in']}"
                  f"{' (BOM 제거)' if report.get('bom_in') else ''} → {report['encoding_out']}")
     if dict_meta:
-        lines.append(f"- 사전: v{dict_meta.get('version', '?')} · 규칙 {dict_meta.get('rules', 0)}개")
+        rules = _count(dict_meta.get("rules", 0))
+        guards = _count(dict_meta.get("guards", 0))
+        lines.append(f"- 사전: v{dict_meta.get('version', '?')} · 규칙 {rules} · 보호어 {guards}")
     lines.append(f"- 자막 {report['cues']}개 중 **{report['changed_cues']}개** 큐, "
                  f"**{report['edits']}곳** 보정")
     lines.append("")
